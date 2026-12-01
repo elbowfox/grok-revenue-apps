@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Productivity Tools Suite | Timers, Converters, Generators & AI Helpers</title>
+  <meta name="description" content="Free online productivity tools: Pomodoro timer, password generator, JSON formatter, word counter, unit converter, and AI text improver. No signup required.">
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --accent: #3b82f6; --text: #f1f5f9; --muted: #94a3b8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { padding: 2rem 1rem; text-align: center; background: linear-gradient(135deg, #1e3a8a, #3b82f6); }
+    header h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; padding: 1rem; background: #1e293b; position: sticky; top: 0; z-index: 10; }
+    nav button { background: var(--card); color: var(--text); border: 1px solid #334155; padding: 0.6rem 1rem; border-radius: 8px; cursor: pointer; }
+    nav button.active, nav button:hover { background: var(--accent); }
+    main { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+    .tool { display: none; background: var(--card); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; }
+    .tool.active { display: block; }
+    label { display: block; margin: 1rem 0 0.3rem; font-weight: 600; }
+    input, textarea, select, button.action { width: 100%; padding: 0.7rem; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: var(--text); margin-bottom: 0.5rem; }
+    button.action { background: var(--accent); border: none; cursor: pointer; font-weight: 600; }
+    .output { background: #0f172a; padding: 1rem; border-radius: 8px; margin-top: 1rem; white-space: pre-wrap; word-break: break-all; }
+    .ad-placeholder { background: #334155; color: #94a3b8; text-align: center; padding: 2rem; margin: 1.5rem 0; border-radius: 8px; border: 2px dashed #475569; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>⚡ Productivity Tools Suite</h1>
+    <p>Free, fast, private tools. No signup. Works offline for most features.</p>
+  </header>
+
+  <nav id="nav">
+    <button data-tool="pomodoro" class="active">Pomodoro Timer</button>
+    <button data-tool="password">Password Gen</button>
+    <button data-tool="json">JSON Formatter</button>
+    <button data-tool="counter">Word Counter</button>
+    <button data-tool="converter">Unit Converter</button>
+    <button data-tool="ai">AI Text Improver</button>
+  </nav>
+
+  <main>
+    <!-- Ad placeholder for AdSense -->
+    <div class="ad-placeholder">Ad space (add your AdSense code here after approval)</div>
+
+    <section id="pomodoro" class="tool active">
+      <h2>Pomodoro Timer</h2>
+      <div id="timerDisplay" style="font-size: 4rem; text-align: center; margin: 1rem 0;">25:00</div>
+      <div style="display: flex; gap: 0.5rem;">
+        <button class="action" id="startBtn">Start</button>
+        <button class="action" id="pauseBtn">Pause</button>
+        <button class="action" id="resetBtn">Reset</button>
+      </div>
+      <label>Work (min) <input type="number" id="workMin" value="25" min="1" max="60"></label>
+      <label>Break (min) <input type="number" id="breakMin" value="5" min="1" max="30"></label>
+    </section>
+
+    <section id="password" class="tool">
+      <h2>Password Generator</h2>
+      <label>Length <input type="number" id="pwLen" value="16" min="8" max="64"></label>
+      <label><input type="checkbox" id="pwUpper" checked> Uppercase</label>
+      <label><input type="checkbox" id="pwLower" checked> Lowercase</label>
+      <label><input type="checkbox" id="pwNum" checked> Numbers</label>
+      <label><input type="checkbox" id="pwSym" checked> Symbols</label>
+      <button class="action" id="genPw">Generate</button>
+      <div class="output" id="pwOut"></div>
+    </section>
+
+    <section id="json" class="tool">
+      <h2>JSON Formatter & Validator</h2>
+      <textarea id="jsonIn" rows="10" placeholder='Paste JSON here...'></textarea>
+      <button class="action" id="formatJson">Format</button>
+      <button class="action" id="minifyJson">Minify</button>
+      <div class="output" id="jsonOut"></div>
+    </section>
+
+    <section id="counter" class="tool">
+      <h2>Word / Character Counter</h2>
+      <textarea id="textIn" rows="12" placeholder="Paste or type text..."></textarea>
+      <div class="output" id="countOut">Words: 0 | Characters: 0 | Sentences: 0</div>
+    </section>
+
+    <section id="converter" class="tool">
+      <h2>Unit Converter</h2>
+      <select id="unitType">
+        <option value="length">Length</option>
+        <option value="weight">Weight</option>
+        <option value="temp">Temperature</option>
+      </select>
+      <input type="number" id="unitVal" value="1" step="any">
+      <div class="output" id="unitOut"></div>
+    </section>
+
+    <section id="ai" class="tool">
+      <h2>AI Text Improver (Bring Your Own Key)</h2>
+      <p style="color: var(--muted); margin-bottom: 1rem;">Uses your OpenAI or compatible API key. Key stays in your browser only.</p>
+      <label>API Key <input type="password" id="apiKey" placeholder="sk-..."></label>
+      <label>Provider
+        <select id="provider">
+          <option value="openai">OpenAI</option>
+          <option value="grok">xAI Grok (compatible endpoint)</option>
+        </select>
+      </label>
+      <textarea id="aiIn" rows="8" placeholder="Paste text to improve, rewrite, or summarize..."></textarea>
+      <label>Instruction <input type="text" id="aiPrompt" value="Improve clarity, grammar, and professionalism while keeping the original meaning."></label>
+      <button class="action" id="aiBtn">Improve Text</button>
+      <div class="output" id="aiOut"></div>
+    </section>
+
+    <div class="ad-placeholder">Ad space (add your AdSense code here)</div>
+  </main>
+
+  <footer>
+    <p>Free tools. Privacy-first. Monetize with AdSense or add premium features. Built for passive revenue experiments.</p>
+    <p>© 2026 — Deploy on Cloudflare Pages or Netlify for commercial use.</p>
+  </footer>
+
+  <script>
+    // Navigation
+    document.querySelectorAll('#nav button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tool').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('#nav button').forEach(b => b.classList.remove('active'));
+        document.getElementById(btn.dataset.tool).classList.add('active');
+        btn.classList.add('active');
+      });
+    });
+
+    // Pomodoro
+    let timerInterval, timeLeft = 25 * 60, isRunning = false;
+    function updateDisplay() {
+      const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+      const s = (timeLeft % 60).toString().padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    }
+    document.getElementById('startBtn').onclick = () => {
+      if (isRunning) return;
+      isRunning = true;
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateDisplay();
+        if (timeLeft <= 0) { clearInterval(timerInterval); isRunning = false; alert('Session complete!'); }
+      }, 1000);
+    };
+    document.getElementById('pauseBtn').onclick = () => { clearInterval(timerInterval); isRunning = false; };
+    document.getElementById('resetBtn').onclick = () => {
+      clearInterval(timerInterval); isRunning = false;
+      timeLeft = (parseInt(document.getElementById('workMin').value) || 25) * 60;
+      updateDisplay();
+    };
+    document.getElementById('workMin').onchange = () => { if (!isRunning) timeLeft = (parseInt(document.getElementById('workMin').value)||25)*60; updateDisplay(); };
+
+    // Password
+    document.getElementById('genPw').onclick = () => {
+      const len = parseInt(document.getElementById('pwLen').value) || 16;
+      let chars = '';
+      if (document.getElementById('pwUpper').checked) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      if (document.getElementById('pwLower').checked) chars += 'abcdefghijklmnopqrstuvwxyz';
+      if (document.getElementById('pwNum').checked) chars += '0123456789';
+      if (document.getElementById('pwSym').checked) chars += '!@#$%^&*()_+-=[]{}|;:,.<>?';
+      if (!chars) return document.getElementById('pwOut').textContent = 'Select at least one character set';
+      let pw = '';
+      for (let i = 0; i < len; i++) pw += chars[Math.floor(Math.random() * chars.length)];
+      document.getElementById('pwOut').textContent = pw;
+    };
+
+    // JSON
+    function processJson(minify = false) {
+      try {
+        const obj = JSON.parse(document.getElementById('jsonIn').value);
+        document.getElementById('jsonOut').textContent = minify ? JSON.stringify(obj) : JSON.stringify(obj, null, 2);
+      } catch (e) {
+        document.getElementById('jsonOut').textContent = 'Invalid JSON: ' + e.message;
+      }
+    }
+    document.getElementById('formatJson').onclick = () => processJson(false);
+    document.getElementById('minifyJson').onclick = () => processJson(true);
+
+    // Counter
+    document.getElementById('textIn').oninput = () => {
+      const t = document.getElementById('textIn').value;
+      const words = t.trim() ? t.trim().split(/\s+/).length : 0;
+      const chars = t.length;
+      const sentences = (t.match(/[.!?]+/g) || []).length;
+      document.getElementById('countOut').textContent = `Words: ${words} | Characters: ${chars} | Sentences: ${sentences}`;
+    };
+
+    // Converter (simplified)
+    function convert() {
+      const type = document.getElementById('unitType').value;
+      const val = parseFloat(document.getElementById('unitVal').value) || 0;
+      let out = '';
+      if (type === 'length') out = `${val} m = ${(val * 3.28084).toFixed(2)} ft = ${(val * 39.3701).toFixed(2)} in`;
+      if (type === 'weight') out = `${val} kg = ${(val * 2.20462).toFixed(2)} lb`;
+      if (type === 'temp') out = `${val}°C = ${((val * 9/5) + 32).toFixed(1)}°F`;
+      document.getElementById('unitOut').textContent = out;
+    }
+    document.getElementById('unitType').onchange = convert;
+    document.getElementById('unitVal').oninput = convert;
+    convert();
+
+    // AI Improver (BYOK)
+    document.getElementById('aiBtn').onclick = async () => {
+      const key = document.getElementById('apiKey').value.trim();
+      const text = document.getElementById('aiIn').value.trim();
+      const instruction = document.getElementById('aiPrompt').value.trim();
+      const provider = document.getElementById('provider').value;
+      if (!key || !text) return document.getElementById('aiOut').textContent = 'Need API key and text';
+
+      const endpoint = provider === 'openai' 
+        ? 'https://api.openai.com/v1/chat/completions'
+        : 'https://api.x.ai/v1/chat/completions'; // Grok compatible
+
+      document.getElementById('aiOut').textContent = 'Improving...';
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${key}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: provider === 'openai' ? 'gpt-4o-mini' : 'grok-beta',
+            messages: [{ role: 'user', content: `${instruction}\n\nText:\n${text}` }],
+            temperature: 0.7
+          })
+        });
+        const data = await res.json();
+        if (data.choices && data.choices[0]) {
+          document.getElementById('aiOut').textContent = data.choices[0].message.content;
+        } else {
+          document.getElementById('aiOut').textContent = 'Error: ' + JSON.stringify(data);
+        }
+      } catch (e) {
+        document.getElementById('aiOut').textContent = 'Request failed: ' + e.message + '\n(Note: CORS may block browser calls. Use a simple backend proxy or extension for production.)';
+      }
+    };
+  </script>
+</body>
+</html>
